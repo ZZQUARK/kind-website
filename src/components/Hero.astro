@@ -1,0 +1,22 @@
+---
+import Photo from './Photo.astro';
+import { SITE } from '../config/site';
+import { rich, t, tl, type Lang } from '../lib/text';
+import type { Home } from '../content/types';
+
+interface Props { lang: Lang; hero: Home['hero'] }
+const { lang, hero } = Astro.props;
+---
+<section class="hero on-dark" id="top" aria-labelledby="hero-title">
+  <Photo photo={hero.photo} lang={lang} class="hero-media" eager />
+  <div class="wrap hero-copy">
+    <h1 id="hero-title">
+      {tl(hero.lines, lang).map((line) => <span class="line" set:html={rich(line, SITE.draft)} />)}
+    </h1>
+    <p set:html={rich(t(hero.intro, lang), SITE.draft)} />
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#give">{t(hero.cta, lang)}</a>
+      <a class="text-link" href="#meet">{t(hero.secondary, lang)}</a>
+    </div>
+  </div>
+</section>

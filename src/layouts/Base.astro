@@ -1,0 +1,56 @@
+---
+import '@fontsource/ibm-plex-sans-thai-looped/400.css';
+import '@fontsource/ibm-plex-sans-thai-looped/500.css';
+import '@fontsource/ibm-plex-sans-thai-looped/600.css';
+import '@fontsource/ibm-plex-sans-thai-looped/700.css';
+import '@fontsource/sriracha/400.css';
+import '../styles/global.css';
+import { SITE } from '../config/site';
+import type { Lang } from '../lib/text';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path?: string; // page path after the language, e.g. '' for home
+}
+const { lang, title, description, path = '' } = Astro.props;
+const url = (l: Lang) => `${SITE.url}/${l}/${path}`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {SITE.draft && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={url(lang)} />
+  <link rel="alternate" hreflang="en" href={url('en')} />
+  <link rel="alternate" hreflang="th" href={url('th')} />
+  <link rel="alternate" hreflang="x-default" href={`${SITE.url}/`} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url(lang)} />
+  <meta property="og:image" content={`${SITE.url}/share.jpg`} />
+  <meta property="og:locale" content={lang === 'th' ? 'th_TH' : 'en_US'} />
+  <meta name="theme-color" content="#1E2A5A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    /* Before the page draws: note whether we're inside Instagram/Facebook/LINE/TikTok's own browser
+       (saving images doesn't work there) or on a computer (scan the QR with a phone instead). */
+    (function () {
+      var d = document.documentElement, ua = navigator.userAgent || '';
+      if (/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|BytedanceWebview/i.test(ua)) d.classList.add('is-inapp');
+      if (window.matchMedia && matchMedia('(pointer: fine) and (min-width: 900px)').matches) d.classList.add('is-desk');
+    })();
+    /* Photo slots: mark a slot loaded, or show the "photo goes here" box if the photo is missing. */
+    function kindImgOk(img) { var f = img.parentNode; f.classList.remove('empty'); f.classList.add('loaded'); }
+    function kindImgFail(img) { var f = img.parentNode; f.classList.remove('loaded'); f.classList.add('empty'); }
+  </script>
+</head>
+<body class:list={[{ draft: SITE.draft }]}>
+  <slot />
+</body>
+</html>

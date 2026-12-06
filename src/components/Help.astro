@@ -1,0 +1,31 @@
+---
+import { SITE } from '../config/site';
+import { UI } from '../i18n/ui';
+import { rich, t, type Lang } from '../lib/text';
+import { link } from '../lib/links';
+import type { Home } from '../content/types';
+
+interface Props { lang: Lang; help: Home['help'] }
+const { lang, help } = Astro.props;
+const ui = UI[lang];
+---
+<section class="band help" id="help" aria-labelledby="help-title">
+  <div class="wrap">
+    <h2 id="help-title">{t(help.heading, lang)}</h2>
+    <div class="help-grid">
+      {help.items.map((item, i) => (
+        <div>
+          <h3>{t(item.title, lang)}</h3>
+          <p set:html={rich(t(item.text, lang), SITE.draft)} />
+          {item.link && (() => {
+            const l = link(item.link.url, lang);
+            return <a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{t(item.link.label, lang)}</a>;
+          })()}
+          {i === help.items.length - 1 && (
+            <button type="button" class="btn btn-quiet btn-small" id="share-btn">{ui.share}</button>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

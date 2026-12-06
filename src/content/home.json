@@ -1,0 +1,409 @@
+{
+  "meta": {
+    "title": {
+      "en": "KIND Animal Sanctuary, Chiang Dao",
+      "th": "บ้านฮักใจดี เชียงดาว"
+    },
+    "description": {
+      "en": "KIND Animal Sanctuary in Chiang Dao is home for life to 170+ animals saved from slaughter, forced labour and the street. Give by PromptPay, PayPal or Wise.",
+      "th": "บ้านฮักใจดี เชียงดาว บ้านไปตลอดชีวิตของสัตว์กว่า 170 ชีวิตที่รอดจากโรงเชือด การใช้แรงงาน และข้างถนน บริจาคได้ทางพร้อมเพย์ PayPal หรือ Wise"
+    }
+  },
+  "hero": {
+    "lines": {
+      "en": [
+        "Bred for slaughter.",
+        "Worked until they broke.",
+        "Dumped on the street.",
+        "Not anymore."
+      ],
+      "th": [
+        "เกิดมาเพื่อถูกเชือด",
+        "ถูกใช้งานจนหมดแรง",
+        "ถูกทิ้งข้างถนน",
+        "วันนี้ ไม่อีกแล้ว"
+      ]
+    },
+    "intro": {
+      "en": "KIND Animal Sanctuary in Chiang Dao is a home for life to 170+ rescued animals: [[pigs, cows, goats and geese saved from slaughter, water buffalo and horses freed from a lifetime of forced labour, and dogs and cats left on the street]]. Your gift keeps them fed, treated and safe.",
+      "th": "บ้านฮักใจดี เชียงดาว คือบ้านไปตลอดชีวิตของสัตว์กว่า 170 ชีวิต [[ทั้งหมู วัว แพะ และห่าน ที่รอดจากโรงเชือด ควายและม้าที่ถูกใช้แรงงานมาทั้งชีวิต และหมาแมวที่ถูกทิ้งข้างถนน]] เงินบริจาคของคุณคืออาหาร การรักษา และความปลอดภัยของพวกเขา"
+    },
+    "photo": {
+      "alt": {
+        "en": "",
+        "th": ""
+      },
+      "note": {
+        "en": "Main photo: one animal looking into the camera, with the hills behind. A buffalo, a pig or a dog in its wheelchair. Wide, bright, no text on it.",
+        "th": "รูปหลัก: สัตว์ 1 ตัวมองกล้อง เห็นภูเขาด้านหลัง เช่น ควาย หมู หรือหมาในรถเข็น ภาพกว้าง สว่าง ไม่มีตัวหนังสือ"
+      }
+    },
+    "cta": {
+      "en": "Donate now",
+      "th": "บริจาคเลย"
+    },
+    "secondary": {
+      "en": "Meet them",
+      "th": "ทำความรู้จักน้องๆ"
+    }
+  },
+  "sticky": {
+    "en": "[[฿500 feeds a dog for a month]]",
+    "th": "[[500 บาท = อาหารหมา 1 ตัว 1 เดือน]]"
+  },
+  "appeals": {
+    "heading": {
+      "en": "What we need right now",
+      "th": "ตอนนี้น้องๆ ต้องการอะไร"
+    },
+    "intro": {
+      "en": "Pick one, and your gift goes straight to it.",
+      "th": "เลือกเรื่องที่อยากช่วย เงินของคุณจะไปที่เรื่องนั้นโดยตรง"
+    }
+  },
+  "gifts": {
+    "heading": {
+      "en": "What your gift does",
+      "th": "เงินของคุณช่วยอะไรได้บ้าง"
+    },
+    "intro": {
+      "en": "Tap an amount to give it.",
+      "th": "แตะที่จำนวนเงินเพื่อบริจาค"
+    },
+    "tags": [
+      {
+        "amount": 500,
+        "what": {
+          "en": "[[feeds one dog for a month]]",
+          "th": "[[ค่าอาหารหมา 1 ตัว ตลอด 1 เดือน]]"
+        }
+      },
+      {
+        "amount": 1000,
+        "what": {
+          "en": "[[a month of straw for one water buffalo in the dry season]]",
+          "th": "[[ฟางสำหรับควาย 1 ตัว ตลอด 1 เดือนในหน้าแล้ง]]"
+        },
+        "appeal": "hay"
+      },
+      {
+        "amount": 1500,
+        "what": {
+          "en": "[[feeds one rescued pig for a month]]",
+          "th": "[[ค่าอาหารหมู 1 ตัว ตลอด 1 เดือน]]"
+        }
+      },
+      {
+        "amount": 2500,
+        "what": {
+          "en": "[[sterilises one dog or cat]]",
+          "th": "[[ค่าทำหมันหมาหรือแมว 1 ตัว]]"
+        }
+      },
+      {
+        "amount": 5000,
+        "what": {
+          "en": "[[emergency surgery for one new rescue]]",
+          "th": "[[ค่าผ่าตัดฉุกเฉิน ให้สัตว์ที่เพิ่งช่วยมา 1 ตัว]]"
+        },
+        "appeal": "vet"
+      },
+      {
+        "amount": 24000,
+        "what": {
+          "en": "[[a fitted wheelchair for one paralysed dog]]",
+          "th": "[[<<รถเข็น>>ที่พอดีตัว 1 คัน สำหรับหมาขาหลังพิการ]]"
+        },
+        "appeal": "wheelchairs"
+      }
+    ],
+    "any": {
+      "en": "Or give any amount",
+      "th": "หรือบริจาคเท่าไหร่ก็ได้"
+    }
+  },
+  "give": {
+    "heading": {
+      "en": "Give now",
+      "th": "บริจาค"
+    },
+    "intro": {
+      "en": "Choose an amount, then the way you want to pay. Every option sends the money straight to KIND.",
+      "th": "เลือกจำนวนเงิน แล้วเลือกช่องทางที่สะดวก ทุกช่องทางส่งเงินตรงถึงบ้านฮักใจดี"
+    },
+    "notes": [
+      {
+        "title": {
+          "en": "After you give",
+          "th": "หลังบริจาค"
+        },
+        "text": {
+          "en": "Send us the slip on LINE, and tell us if it's for a fund. We'd love to thank you.",
+          "th": "ส่งสลิปให้เราทาง LINE และบอกเราว่าบริจาคให้โครงการไหน เราอยากขอบคุณคุณ"
+        },
+        "link": {
+          "label": {
+            "en": "LINE @kindanimal",
+            "th": "LINE @kindanimal"
+          },
+          "url": "https://lin.ee/c1mK3EF"
+        }
+      },
+      {
+        "title": {
+          "en": "Give every month",
+          "th": "บริจาครายเดือน"
+        },
+        "text": {
+          "en": "Become a foster parent: ฿390 a month pays for food and flea medicine. Transfer by the 5th of each month, then send the slip with your name on LINE.",
+          "th": "มาเป็นพ่อแม่อุปถัมภ์ เดือนละ 390 บาท เป็นค่าอาหารและยากันเห็บหมัด โอนภายในวันที่ 5 ของทุกเดือน แล้วส่งสลิปพร้อมชื่อทาง LINE"
+        },
+        "link": {
+          "label": {
+            "en": "How it works",
+            "th": "ดูรายละเอียด"
+          },
+          "url": "give/foster-parents/"
+        }
+      },
+      {
+        "title": {
+          "en": "Where your money goes",
+          "th": "เงินบริจาคไปที่ไหน"
+        },
+        "text": {
+          "en": "[[Donations go to the account of our founder, Marion Khanitha Sommer, and pay only for food, vet bills and care at the sanctuary.]]",
+          "th": "[[เงินบริจาคเข้าบัญชีของผู้ก่อตั้ง น.ส. <<มารีออน>> <<คานิตา>> <<ซอมเม่อร์>> และใช้เป็นค่าอาหาร ค่ารักษา และการดูแลสัตว์ที่บ้านฮักใจดีเท่านั้น]]"
+        }
+      }
+    ]
+  },
+  "meet": {
+    "heading": {
+      "en": "Who lives here",
+      "th": "ใครอยู่ที่นี่บ้าง"
+    },
+    "intro": {
+      "en": "More than 170 animals live at KIND, and every one of them has a name. You can see them every day on Instagram.",
+      "th": "ที่บ้านฮักใจดีมีสัตว์กว่า 170 ชีวิต และทุกตัวมีชื่อ เจอน้องๆ ได้ทุกวันทาง Instagram"
+    },
+    "groups": [
+      {
+        "name": {
+          "en": "The pigs",
+          "th": "น้องหมู"
+        },
+        "origin": {
+          "en": "[[Saved from slaughter.]]",
+          "th": "[[รอดจากโรงเชือด]]"
+        },
+        "photo": {
+          "alt": {
+            "en": "Pigs at KIND",
+            "th": "น้องหมูที่บ้านฮักใจดี"
+          },
+          "note": {
+            "en": "The pigs",
+            "th": "น้องหมู"
+          }
+        }
+      },
+      {
+        "name": {
+          "en": "Water buffalo and cows",
+          "th": "ควายและวัว"
+        },
+        "origin": {
+          "en": "[[Freed from a lifetime of field work, or saved from slaughter.]]",
+          "th": "[[เลิกถูกใช้แรงงานมาทั้งชีวิต หรือรอดจากโรงเชือด]]"
+        },
+        "photo": {
+          "alt": {
+            "en": "Water buffalo and cows at KIND",
+            "th": "ควายและวัวที่บ้านฮักใจดี"
+          },
+          "note": {
+            "en": "Water buffalo and cows",
+            "th": "ควายและวัว"
+          }
+        }
+      },
+      {
+        "name": {
+          "en": "The horses",
+          "th": "น้องม้า"
+        },
+        "origin": {
+          "en": "[[Retired after years of hard work.]]",
+          "th": "[[ได้พักหลังจากถูกใช้งานหนักมาหลายปี]]"
+        },
+        "photo": {
+          "alt": {
+            "en": "Horses at KIND",
+            "th": "น้องม้าที่บ้านฮักใจดี"
+          },
+          "note": {
+            "en": "The horses",
+            "th": "น้องม้า"
+          }
+        }
+      },
+      {
+        "name": {
+          "en": "The dogs",
+          "th": "น้องหมา"
+        },
+        "origin": {
+          "en": "Taken in from the street. Seven of them get around on wheels.",
+          "th": "รับมาจากข้างถนน 7 ตัวในนั้นต้องใช้<<รถเข็น>>"
+        },
+        "photo": {
+          "alt": {
+            "en": "Dogs at KIND",
+            "th": "น้องหมาที่บ้านฮักใจดี"
+          },
+          "note": {
+            "en": "Feeding time with the dogs",
+            "th": "เวลาให้อาหารน้องหมา"
+          }
+        }
+      },
+      {
+        "name": {
+          "en": "The cats",
+          "th": "น้องแมว"
+        },
+        "origin": {
+          "en": "[[Taken in from the street.]]",
+          "th": "[[รับมาจากข้างถนน]]"
+        },
+        "photo": {
+          "alt": {
+            "en": "Cats at KIND",
+            "th": "น้องแมวที่บ้านฮักใจดี"
+          },
+          "note": {
+            "en": "The cats",
+            "th": "น้องแมว"
+          }
+        }
+      },
+      {
+        "name": {
+          "en": "Geese and goats",
+          "th": "ห่านและแพะ"
+        },
+        "origin": {
+          "en": "[[Saved from slaughter.]]",
+          "th": "[[รอดจากโรงเชือด]]"
+        },
+        "photo": {
+          "alt": {
+            "en": "Geese and goats at KIND",
+            "th": "ห่านและแพะที่บ้านฮักใจดี"
+          },
+          "note": {
+            "en": "Geese and goats",
+            "th": "ห่านและแพะ"
+          }
+        }
+      }
+    ]
+  },
+  "story": {
+    "heading": {
+      "en": "Marion and [[Tin]]",
+      "th": "มารีออนและ[[ติน]]"
+    },
+    "paragraphs": {
+      "en": [
+        "Marion Khanitha Sommer has loved animals since she was a child. While working an office job, she co-founded an animal shelter in Chumphon, in southern Thailand.",
+        "When she moved north to Chiang Mai, she started KIND in Chiang Dao, close to good vets, with open land where animals can live freely.",
+        "[[How Tin joined KIND and what Tin does each day, in one or two sentences.]]",
+        "Today KIND is home to 170+ animals: dogs, cats, pigs, horses, goats, geese, cows and water buffalo. [[Some were bred for slaughter. Some were worked until they could barely stand. Some were dumped by the road.]] Many arrived hurt, sick or disabled. Here, every one of them has a home for life."
+      ],
+      "th": [
+        "<<มารีออน>> <<คานิตา>> <<ซอมเม่อร์>> รักสัตว์มาตั้งแต่เด็ก ระหว่างที่ทำงานประจำ เธอยังร่วมก่อตั้งศูนย์พักพิงสัตว์ที่จังหวัดชุมพร",
+        "เมื่อย้ายขึ้นมาเชียงใหม่ เธอเริ่มสร้างบ้านฮักใจดีที่เชียงดาว ใกล้หมอสัตว์ดีๆ และมีพื้นที่กว้างให้สัตว์ได้ใช้ชีวิตอย่างอิสระ",
+        "[[ตินเข้ามาร่วมดูแลบ้านฮักใจดีได้อย่างไร และทำอะไรในแต่ละวัน 1–2 ประโยค]]",
+        "วันนี้บ้านฮักใจดีเป็นบ้านของสัตว์กว่า 170 ชีวิต ทั้งหมา แมว หมู ม้า แพะ ห่าน วัว และควาย [[บางตัวถูกเลี้ยงไว้เพื่อเชือด บางตัวถูกใช้งานจนแทบยืนไม่ไหว บางตัวถูกทิ้งไว้ข้างถนน]] หลายตัวมาถึงในสภาพเจ็บ ป่วย หรือพิการ แต่ที่นี่ ทุกตัวมีบ้านไปตลอดชีวิต"
+      ]
+    },
+    "quote": {
+      "en": "[[“A short line from Marion on why she does this, in her own words.”]]",
+      "th": "[[“ประโยคสั้นๆ จากมารีออน ว่าทำไมถึงทำสิ่งนี้”]]"
+    },
+    "photo": {
+      "alt": {
+        "en": "Marion and Tin with the animals",
+        "th": "มารีออนและตินกับน้องๆ"
+      },
+      "note": {
+        "en": "Marion and Tin with the animals",
+        "th": "มารีออนและตินกับน้องๆ"
+      }
+    }
+  },
+  "help": {
+    "heading": {
+      "en": "Other ways to help",
+      "th": "ช่วยได้อีกหลายทาง"
+    },
+    "items": [
+      {
+        "title": {
+          "en": "Visit",
+          "th": "มาเยี่ยม"
+        },
+        "text": {
+          "en": "Come and meet the animals. Message us on LINE before you come. [[You can even stay overnight in a bamboo hut.]]",
+          "th": "มาเจอน้องๆ ได้ ทักไลน์มาก่อนนะ [[หรือจะพักค้างคืนในกระท่อมไม้ไผ่ก็ได้]]"
+        },
+        "link": {
+          "label": {
+            "en": "Message us on LINE",
+            "th": "ทักไลน์"
+          },
+          "url": "https://lin.ee/c1mK3EF"
+        }
+      },
+      {
+        "title": {
+          "en": "Volunteer",
+          "th": "มาเป็นอาสา"
+        },
+        "text": {
+          "en": "Help with feeding, cleaning and walks, for a day or longer.",
+          "th": "ช่วยให้อาหาร ทำความสะอาด และพาน้องเดินเล่น วันเดียวหรือนานกว่านั้นก็ได้"
+        },
+        "link": {
+          "label": {
+            "en": "Message us on LINE",
+            "th": "ทักไลน์"
+          },
+          "url": "https://lin.ee/c1mK3EF"
+        }
+      },
+      {
+        "title": {
+          "en": "Bring supplies",
+          "th": "บริจาคสิ่งของ"
+        },
+        "text": {
+          "en": "[[Dog and cat food, rice straw, blankets, flea and tick medicine. Drop them off at the sanctuary.]]",
+          "th": "[[อาหารหมาแมว ฟางข้าว ผ้าห่ม ยากันเห็บหมัด นำมาส่งที่บ้านฮักใจดีได้เลย]]"
+        }
+      },
+      {
+        "title": {
+          "en": "Share",
+          "th": "แชร์"
+        },
+        "text": {
+          "en": "Send this page to a friend who loves animals. One share can bring one more kind person.",
+          "th": "ส่งหน้านี้ให้เพื่อนที่รักสัตว์ แค่ 1 แชร์ก็อาจได้ผู้ใจดีเพิ่มอีก 1 คน"
+        }
+      }
+    ]
+  }
+}

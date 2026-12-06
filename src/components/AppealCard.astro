@@ -1,0 +1,37 @@
+---
+import Photo from './Photo.astro';
+import AppealProgress from './AppealProgress.astro';
+import { SITE } from '../config/site';
+import { UI, fill } from '../i18n/ui';
+import { rich, t, fmt, type Lang } from '../lib/text';
+import type { Appeal } from '../content/types';
+
+interface Props {
+  lang: Lang;
+  appeal: Appeal;
+  /** true on the homepage: the Give button fills in this page's donate box. false: it opens the appeal's own page. */
+  sameGiveBox: boolean;
+}
+const { lang, appeal: a, sameGiveBox } = Astro.props;
+const ui = UI[lang];
+const page = `/${lang}/give/${a.id}/`;
+const titleId = `appeal-${a.id}`;
+const cta = a.kind === 'monthly' ? fill(ui.giveMonthly, { a: fmt(a.amount) }) : ui.giveToThis;
+---
+<article class="appeal-card">
+  <a class="appeal-card-photo" href={page} tabindex="-1" aria-hidden="true">
+    <Photo photo={a.photo} lang={lang} />
+  </a>
+  {a.urgent && <p class="pill">{ui.urgent}</p>}
+  <h3 id={titleId}><a href={page} set:html={rich(t(a.title, lang), SITE.draft)} /></h3>
+  <p class="appeal-summary" set:html={rich(t(a.summary, lang), SITE.draft)} />
+  <AppealProgress lang={lang} appeal={a} labelledBy={titleId} />
+  <div class="appeal-actions">
+    {sameGiveBox ? (
+      <a class="btn btn-primary btn-small" href="#give" data-give-fund={a.id} data-give-amount={a.amount}>{cta}</a>
+    ) : (
+      <a class="btn btn-primary btn-small" href={`${page}#give`}>{cta}</a>
+    )}
+    <a class="text-link" href={page}>{ui.fullStory}</a>
+  </div>
+</article>

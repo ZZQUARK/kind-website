@@ -1,0 +1,98 @@
+---
+// One page per live appeal: /th/give/snake-net/ and /en/give/snake-net/.
+// This is the link to put in the Instagram post or story for that appeal.
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Photo from '../../../components/Photo.astro';
+import AppealProgress from '../../../components/AppealProgress.astro';
+import AppealCard from '../../../components/AppealCard.astro';
+import Give from '../../../components/Give.astro';
+import Footer from '../../../components/Footer.astro';
+import StickyGive from '../../../components/StickyGive.astro';
+import { SITE } from '../../../config/site';
+import { UI, fill } from '../../../i18n/ui';
+import { getHome, getSettings, getLiveAppeals } from '../../../content';
+import { LANGS, rich, t, tl, plain, fmt, type Lang } from '../../../lib/text';
+
+export async function getStaticPaths() {
+  const appeals = await getLiveAppeals();
+  return LANGS.flatMap((lang) => appeals.map((a) => ({ params: { lang, id: a.id } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const id = Astro.params.id as string;
+const [home, settings, appeals] = await Promise.all([getHome(), getSettings(), getLiveAppeals()]);
+const appeal = appeals.find((a) => a.id === id)!;
+const others = appeals.filter((a) => a.id !== id);
+const ui = UI[lang];
+const draft = SITE.draft;
+const cta = appeal.kind === 'monthly' ? fill(ui.giveMonthly, { a: fmt(appeal.amount) }) : ui.giveNow;
+const title = plain(t(appeal.title, lang));
+---
+<Base lang={lang} title={`${title} | ${plain(t(home.meta.title, lang))}`} description={plain(t(appeal.summary, lang))} path={`give/${appeal.id}/`}>
+  <Header lang={lang} settings={settings} path={`give/${appeal.id}/`} />
+  <main>
+    <section class="band appeal-head" id="top" aria-labelledby="appeal-title">
+      <div class="wrap appeal-head-grid">
+        <Photo photo={appeal.photo} lang={lang} eager />
+        <div>
+          {appeal.urgent && <p class="pill">{ui.urgent}</p>}
+          <h1 id="appeal-title" set:html={rich(t(appeal.title, lang), draft)} />
+          <p class="lede" set:html={rich(t(appeal.summary, lang), draft)} />
+          {appeal.unitPrice && <p class="appeal-unit" set:html={rich(t(appeal.unitPrice, lang), draft)} />}
+          {appeal.match?.on && t(appeal.match.text, lang) && (
+            <p class="match"><b aria-hidden="true">×2</b><span set:html={rich(t(appeal.match.text, lang), draft)} /></p>
+          )}
+          <AppealProgress lang={lang} appeal={appeal} labelledBy="appeal-title" />
+          <div class="appeal-actions hero-actions">
+            <a class="btn btn-primary" href="#give">{cta}</a>
+            {appeal.instagram && <a class="text-link" href={appeal.instagram} target="_blank" rel="noopener">{ui.seePost}</a>}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band appeal-body" aria-label={title}>
+      <div class="wrap appeal-body-grid">
+        <div class="measure">
+          {tl(appeal.story, lang).map((para) => <p set:html={rich(para, draft)} />)}
+        </div>
+        {appeal.monthly && (
+          <aside class="howto">
+            <h2>{ui.monthlyHeading}</h2>
+            <p set:html={rich(t(appeal.monthly.how, lang), draft)} />
+            <a class="btn btn-primary btn-small" href="#give">{cta}</a>
+          </aside>
+        )}
+        {appeal.items && (
+          <aside class="howto">
+            <h2>{ui.itemsHeading}</h2>
+            <h3>{ui.itemsWhat}</h3>
+            <p set:html={rich(t(appeal.items.what, lang), draft)} />
+            <h3>{ui.itemsSendTo}</h3>
+            <p set:html={rich(t(appeal.items.sendTo, lang), draft)} />
+            <button type="button" class="btn btn-quiet btn-small" data-copy-text={plain(t(appeal.items.sendTo, lang))}>{ui.copyAddress}</button>
+          </aside>
+        )}
+      </div>
+    </section>
+
+    <Give lang={lang} give={home.give} appeals={appeals} preset={appeal} />
+
+    {others.length > 0 && (
+      <section class="band appeals-more" aria-labelledby="more-title">
+        <div class="wrap">
+          <h2 id="more-title">{ui.otherAppeals}</h2>
+          <div class="appeal-grid">
+            {others.map((a) => <AppealCard lang={lang} appeal={a} sameGiveBox={false} />)}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer lang={lang} settings={settings} />
+  <StickyGive lang={lang} text={appeal.title} amount={appeal.amount} fund={appeal.id} />
+  <script>
+    import '../../../scripts/page.ts';
+  </script>
+</Base>

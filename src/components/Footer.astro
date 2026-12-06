@@ -1,0 +1,40 @@
+---
+import { SITE } from '../config/site';
+import { UI } from '../i18n/ui';
+import { rich, t, type Lang } from '../lib/text';
+import type { Settings } from '../content/types';
+
+interface Props { lang: Lang; settings: Settings }
+const { lang, settings } = Astro.props;
+const ui = UI[lang];
+const c = settings.contact;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>{ui.footFind}</h3>
+        <p set:html={rich(t(c.address, lang), SITE.draft)} />
+        <a href={c.maps} target="_blank" rel="noopener">{ui.footMaps}</a>
+      </div>
+      <div>
+        <h3>{ui.footContact}</h3>
+        <ul>
+          <li>LINE: <a href={c.line} target="_blank" rel="noopener">{c.lineHandle}</a></li>
+          <li>{ui.footPhone}: <a href={`tel:${c.phone}`}>{c.phoneDisplay}</a></li>
+          <li>{ui.footEmail}: <a href={`mailto:${c.email}`}>{c.email}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>{ui.footFollow}</h3>
+        <ul>
+          {settings.social.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{t(s.label, lang)}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      {t(settings.foundation, lang) && <p set:html={rich(t(settings.foundation, lang), SITE.draft)} />}
+      <p>{ui.footMade}</p>
+    </div>
+  </div>
+</footer>

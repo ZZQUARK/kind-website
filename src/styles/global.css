@@ -1,0 +1,277 @@
+/* KIND Animal Sanctuary
+   Indigo from Kind's logo and northern Thai indigo cloth, marigold for every action,
+   kraft-paper market price tags for amounts (the one bold element). */
+
+:root{
+  --indigo:#1E2A5A;
+  --night:#2A3870;
+  --ink:#2A3150;
+  --muted:#596182;
+  --wash:#EEF1F8;
+  --line:#D3D9E8;
+  --marigold:#F4A300;
+  --marigold-hi:#FFB729;
+  --kraft:#D9BC8C;
+  --kraft-dark:#B8975F;
+  --radius:12px;
+  --font-body:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped","Sukhumvit Set",Thonburi,"Leelawadee UI",Tahoma,system-ui,sans-serif;
+  --font-hand:"Sriracha","Mali",var(--font-body);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--font-body);font-size:17px;line-height:1.7;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+@media (min-width:768px){body{font-size:18px}}
+img{max-width:100%}
+h1,h2,h3{color:var(--indigo);font-weight:700;margin:0 0 .5em;line-height:1.2;letter-spacing:-.01em}
+html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{line-height:1.42;letter-spacing:0}
+h1{font-size:clamp(2.05rem,6.4vw,3.6rem)}
+h2{font-size:clamp(1.65rem,4.2vw,2.35rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+a{color:inherit;text-underline-offset:.18em}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+@media (min-width:768px){.wrap{padding:0 2rem}}
+.measure{max-width:38rem}
+.band{padding:4rem 0}
+@media (min-width:768px){.band{padding:6rem 0}}
+.lede{font-size:1.06em;color:var(--muted)}
+.nw{white-space:nowrap}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+section[id]{scroll-margin-top:0}
+@media (min-width:900px){section[id]{scroll-margin-top:64px}}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;font:inherit;font-weight:600;line-height:1.3;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.btn-primary{background:var(--marigold);color:var(--indigo)}
+.btn-primary:hover{background:var(--marigold-hi)}
+.btn-primary:focus-visible{outline-color:var(--indigo)}
+.on-dark .btn-primary:focus-visible{outline-color:#fff}
+.btn-outline{background:transparent;color:inherit;border-color:currentColor}
+.btn-outline:hover{background:rgba(255,255,255,.12)}
+.btn-quiet{background:#fff;color:var(--indigo);border-color:var(--indigo)}
+.btn-quiet:hover{background:var(--wash)}
+.btn-small{min-height:44px;padding:.45rem 1rem;font-size:.95rem}
+.text-link{background:none;border:0;padding:0;font:inherit;color:var(--indigo);font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+
+/* draft mode: placeholders and estimates are highlighted until Kind confirms them */
+.draft-bar{display:none}
+.draft .draft-bar{display:block;background:var(--marigold);color:var(--indigo);font-size:.88rem;font-weight:600;line-height:1.45;padding:.5rem 0}
+mark.tbc{color:inherit;background:transparent}
+.draft mark.tbc{background:rgba(244,163,0,.26);box-shadow:0 2px 0 rgba(201,133,0,.85);border-radius:2px}
+.draft .on-dark mark.tbc{background:rgba(244,163,0,.18);box-shadow:0 2px 0 var(--marigold)}
+
+/* header: sticky on wide screens; on phones the bottom bar carries the donate button instead */
+.site-header{position:relative;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+@media (min-width:900px){.site-header{position:sticky;top:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
+.site-header .wrap{display:flex;align-items:center;gap:.75rem;min-height:64px}
+.brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;color:var(--indigo);margin-right:auto}
+.brand b{font-size:1.3rem;letter-spacing:.14em}
+.brand small{font-size:.78rem;color:var(--muted)}
+.lang{display:flex;border:1.5px solid var(--indigo);border-radius:999px;overflow:hidden;flex-shrink:0}
+.lang a{font-size:.85rem;font-weight:600;padding:.3rem .8rem;min-height:36px;display:flex;align-items:center;color:var(--indigo);text-decoration:none}
+.lang a[aria-current="true"]{background:var(--indigo);color:#fff}
+.header-donate{min-height:40px;padding:.35rem 1.05rem;font-size:.95rem;flex-shrink:0}
+
+.notice{background:#FFF1CC;color:var(--indigo);border-bottom:1px solid #E8C873;font-weight:600;line-height:1.5;padding:.8rem 0}
+
+/* photo slots: until Kind adds a photo, a dashed box says which photo goes there */
+figure.slot{margin:0;position:relative;overflow:hidden;background:var(--wash)}
+figure.slot img{display:block;width:100%;height:100%;object-fit:cover}
+figure.slot.empty img{display:none}
+figure.slot.empty::after,.draft figure.slot:not(.loaded)::after{content:attr(data-ph);position:absolute;inset:.75rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;border:1.5px dashed var(--kraft-dark);border-radius:8px;color:var(--muted);font-size:.82rem;line-height:1.5}
+.on-dark figure.slot.empty::after,.draft .on-dark figure.slot:not(.loaded)::after{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.75)}
+
+/* hero */
+.hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(600px,88vh,860px);background:var(--indigo);color:#fff}
+figure.hero-media{position:absolute;inset:0;background:var(--indigo)}
+/* no photo yet: a faint weave, like hand-dyed indigo cloth */
+figure.hero-media.empty{background-color:var(--indigo);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 11px)}
+figure.hero-media.empty::after,.draft figure.hero-media:not(.loaded)::after{inset:1.25rem 1.25rem auto;display:block;text-align:left;max-width:26rem}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,42,90,0) 22%,rgba(30,42,90,.62) 52%,rgba(30,42,90,.95) 100%);pointer-events:none}
+.hero-copy{position:relative;z-index:1;width:100%;padding-top:8rem;padding-bottom:3.25rem}
+.hero h1{color:#fff;margin-bottom:.6em}
+.hero h1 .line{display:block}
+.hero p{max-width:36rem;color:#E4E8F5}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:1.75rem}
+.hero-actions .text-link{color:#fff}
+
+/* campaign */
+.campaign-grid{display:grid;gap:2rem}
+@media (min-width:900px){.campaign-grid{grid-template-columns:5fr 6fr;gap:4rem;align-items:center}}
+.campaign figure.slot{aspect-ratio:4/3;border-radius:var(--radius)}
+.campaign h2{font-size:clamp(1.75rem,4.6vw,2.6rem)}
+.campaign-unit{font-weight:600;color:var(--indigo)}
+.match{display:flex;align-items:center;gap:.9rem;width:fit-content;max-width:100%;margin:1.5rem 0 .5rem;padding:.8rem 1.1rem .8rem 1rem;background:var(--kraft);color:var(--indigo);border-radius:4px 14px 6px 10px;box-shadow:0 2px 0 var(--kraft-dark);transform:rotate(-1.2deg);font-weight:600;line-height:1.45}
+.match b{font-family:var(--font-hand);font-weight:400;font-size:2.1rem;line-height:1;flex-shrink:0}
+.progress{margin:1.5rem 0 1.5rem}
+.bar{height:14px;background:var(--wash);border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.bar span{display:block;height:100%;min-width:14px;background:var(--marigold);border-radius:999px}
+.figures{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.55rem;font-size:.92rem;color:var(--muted)}
+.figures .raised{font-family:var(--font-hand);font-size:1.75rem;color:var(--indigo);line-height:1.2}
+.first-givers{color:#9A6500;font-weight:600;margin:.4rem 0 0;font-size:.95rem}
+
+/* price tags */
+.gifts{background:var(--wash)}
+.tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1rem;margin:2.25rem 0 1.5rem;padding:0;list-style:none}
+@media (min-width:900px){.tags{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.75rem}}
+.tag{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;height:100%;text-align:left;padding:1.9rem 1rem 1.1rem;background:var(--kraft);color:var(--indigo);border:0;border-radius:4px 14px 6px 10px;font:inherit;cursor:pointer;transform:rotate(var(--tilt,0deg));transform-origin:1.2rem 1rem;box-shadow:0 2px 0 var(--kraft-dark);transition:transform .2s ease}
+.tag::before{content:"";position:absolute;top:.75rem;left:.85rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--wash);box-shadow:inset 0 1px 2px rgba(30,42,90,.35)}
+.tag:hover,.tag:focus-visible{transform:rotate(0deg) translateY(-3px)}
+.tag:focus-visible{outline-color:var(--indigo)}
+.tags li:nth-child(1) .tag{--tilt:-1.8deg}
+.tags li:nth-child(2) .tag{--tilt:1.2deg}
+.tags li:nth-child(3) .tag{--tilt:-.8deg}
+.tags li:nth-child(4) .tag{--tilt:1.6deg}
+.tags li:nth-child(5) .tag{--tilt:-1.3deg}
+.tags li:nth-child(6) .tag{--tilt:.9deg}
+.tag .amt{font-family:var(--font-hand);font-size:clamp(1.85rem,7.4vw,2.6rem);line-height:1.15;margin:.2rem 0 .4rem}
+.tag .what{font-size:.95rem;line-height:1.5;font-weight:500}
+.tag .usd{font-size:.8rem;margin-top:auto;padding-top:.6rem;color:#5E4A26}
+.draft .tag mark.tbc{background:rgba(255,255,255,.32);box-shadow:0 2px 0 rgba(140,95,20,.55)}
+@media (prefers-reduced-motion:no-preference){
+  .tags.swing li .tag{animation:swing 1.2s cubic-bezier(.25,1.7,.45,1) backwards}
+  .tags.swing li:nth-child(2) .tag{animation-delay:.08s}
+  .tags.swing li:nth-child(3) .tag{animation-delay:.16s}
+  .tags.swing li:nth-child(4) .tag{animation-delay:.24s}
+  .tags.swing li:nth-child(5) .tag{animation-delay:.32s}
+  .tags.swing li:nth-child(6) .tag{animation-delay:.4s}
+}
+@keyframes swing{from{transform:rotate(calc(var(--tilt) - 9deg))}to{transform:rotate(var(--tilt))}}
+
+/* give: the place every button leads to */
+.give{background:var(--indigo);color:#DDE2F1}
+.give h2{color:#fff}
+.give .lede{color:#C2C9E2}
+.give-box{background:#fff;color:var(--ink);border-radius:18px;padding:1.25rem;margin-top:2rem}
+@media (min-width:768px){.give-box{padding:2.25rem}}
+.fund-line{background:var(--wash);border-left:4px solid var(--marigold);border-radius:6px;padding:.7rem 1rem;margin:0 0 1.5rem;font-size:.95rem}
+.fund-line .text-link{font-size:.9rem;margin-left:.25rem}
+.step-label{font-weight:600;color:var(--indigo);margin:0 0 .75rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.chip{font:inherit;font-weight:600;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--indigo);cursor:pointer}
+.chip:hover{border-color:var(--indigo)}
+.chip[aria-checked="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-bottom:1.75rem}
+@media (min-width:640px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tab{font:inherit;font-weight:600;font-size:.95rem;line-height:1.3;padding:.6rem .75rem;min-height:50px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);cursor:pointer;text-align:center}
+.tab:hover{border-color:var(--indigo)}
+.tab[aria-selected="true"]{color:var(--indigo);border-color:var(--indigo);box-shadow:inset 0 -4px 0 var(--marigold)}
+.panel[hidden]{display:none}
+.pp{display:grid;gap:1.5rem;align-items:start}
+@media (min-width:768px){.pp{grid-template-columns:minmax(0,290px) minmax(0,34rem);gap:3rem}.pp .qr-card{margin:0}}
+.qr-card{width:min(100%,290px);margin:0 auto;text-align:center;border:2px solid var(--indigo);border-radius:16px;padding:.9rem .9rem 1rem;background:#fff}
+.qr-card img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.qr-amount{font-family:var(--font-hand);font-size:2rem;line-height:1.2;color:var(--indigo);margin-top:.2rem}
+.qr-hint{font-size:.85rem;color:var(--muted);line-height:1.45}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.25rem}
+.details{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:0 0 1.25rem}
+.details dt{color:var(--muted);font-size:.92rem}
+.details dd{margin:0;font-weight:600;color:var(--indigo);letter-spacing:.02em}
+ol.steps{margin:0 0 1rem;padding-left:1.3rem}
+ol.steps li{margin:.3rem 0;padding-left:.2rem}
+.note-small{font-size:.92rem;color:var(--muted)}
+/* which PromptPay steps show: phone browser, inside Instagram/LINE/Facebook, or a computer */
+.only-inapp,.only-desk{display:none}
+.is-inapp .only-inapp{display:inline}
+.is-inapp .not-inapp{display:none}
+.is-desk .only-desk{display:inline}
+.is-desk .not-desk{display:none}
+.after{display:grid;gap:2rem;margin-top:3rem}
+@media (min-width:900px){.after{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}}
+.after > div{border-top:3px solid var(--marigold);padding-top:1rem}
+.after h3{color:#fff}
+.after p{font-size:.95rem;color:#C9D0E6}
+.after .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.after .btn:hover{background:rgba(255,255,255,.1)}
+
+/* who lives here */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;margin:2rem -1.25rem 0;padding:0 1.25rem .75rem;scroll-padding-left:1.25rem;scrollbar-width:thin}
+.rail > li{scroll-snap-align:start}
+@media (min-width:768px){.rail{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.25rem 1.5rem;overflow:visible;margin:2.5rem 0 0;padding:0}}
+.rail figure.slot{aspect-ratio:4/5;border-radius:10px}
+.rail h3{margin:.85rem 0 .15rem;font-size:1.1rem}
+.rail p{color:var(--muted);font-size:.95rem;margin:0;line-height:1.55}
+.meet-more{margin-top:2rem}
+
+/* story */
+.story{background:var(--wash)}
+.story-grid{display:grid;gap:2.25rem}
+@media (min-width:900px){.story-grid{grid-template-columns:5fr 7fr;gap:4rem;align-items:start}}
+.story figure.slot{aspect-ratio:4/5;border-radius:var(--radius)}
+.quote{font-size:1.25em;line-height:1.55;color:var(--indigo);border-left:4px solid var(--marigold);padding-left:1rem;margin:1.75rem 0 0}
+
+/* other ways */
+.help-grid{display:grid;gap:2rem;margin-top:2.25rem}
+@media (min-width:768px){.help-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 3.5rem}}
+.help-grid > div{border-top:3px solid var(--indigo);padding-top:1rem}
+.help-grid h3{margin-bottom:.35rem}
+
+/* footer */
+.site-footer{background:var(--indigo);color:#D3D9EC;padding:3.5rem 0 7rem;font-size:.95rem}
+@media (min-width:900px){.site-footer{padding-bottom:2rem}}
+.site-footer a{color:#fff}
+.site-footer h3{color:#fff;font-size:1.05rem}
+.foot-grid{display:grid;gap:2.25rem}
+@media (min-width:768px){.foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin:.35rem 0}
+.fine{margin-top:2.75rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.16);font-size:.85rem;color:#AEB7D6}
+
+/* phones: a donate bar that stays at the bottom once the top of the page has scrolled away */
+.sticky-give{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom));background:var(--indigo);color:#fff;box-shadow:0 -6px 20px rgba(30,42,90,.25);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+.sticky-give.show{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
+.sticky-give p{margin:0;flex:1;font-size:.92rem;line-height:1.35;font-weight:500}
+.sticky-give .btn{min-height:44px;padding:.45rem 1.3rem;flex-shrink:0}
+.draft .sticky-give mark.tbc{background:rgba(244,163,0,.18);box-shadow:0 2px 0 var(--marigold)}
+@media (min-width:900px){.sticky-give{display:none}}
+
+.toast{position:fixed;left:50%;bottom:calc(5.25rem + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,160%);visibility:hidden;background:var(--indigo);color:#fff;padding:.6rem 1.15rem;border-radius:999px;font-weight:600;font-size:.95rem;box-shadow:0 6px 20px rgba(30,42,90,.3);transition:transform .25s ease,visibility 0s linear .25s;pointer-events:none;max-width:calc(100% - 2rem);text-align:center;border:1px solid rgba(255,255,255,.25)}
+@media (min-width:900px){.toast{bottom:1.25rem}}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .25s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.toast,.tag,.sticky-give{transition:none}}
+.tag .amt small{font-size:.55em;margin-left:.1em}
+
+/* phones: amounts in a tidy 3-column grid so the way to pay stays close */
+@media (max-width:639px){
+  .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+  .chip{padding:.4rem .3rem;font-size:.95rem}
+  .chip[data-amount="0"]{grid-column:span var(--other-span,3)}
+}
+
+/* appeals: what Kind needs right now */
+.pill{display:inline-block;margin:0 0 .6rem;padding:.1rem .75rem;border-radius:999px;background:var(--marigold);color:var(--indigo);font-weight:700;font-size:.85rem;line-height:1.7}
+.appeal-featured{display:grid;gap:2rem;margin-top:2.5rem}
+@media (min-width:900px){.appeal-featured{grid-template-columns:5fr 6fr;gap:4rem;align-items:center}}
+.appeal-featured figure.slot{aspect-ratio:4/3;border-radius:var(--radius)}
+.appeal-featured h3{font-size:clamp(1.6rem,4.2vw,2.3rem);margin-bottom:.4em}
+.appeal-featured h3 a,.appeal-card h3 a{color:inherit;text-decoration:none}
+.appeal-featured h3 a:hover,.appeal-card h3 a:hover{text-decoration:underline}
+.appeal-unit{font-weight:600;color:var(--indigo)}
+.appeal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:1.25rem}
+.appeal-grid{display:grid;gap:3rem;margin-top:4rem}
+@media (min-width:768px){.appeal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem 2.5rem}}
+@media (min-width:1100px){.appeal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.appeal-card{display:flex;flex-direction:column}
+.appeal-card figure.slot{aspect-ratio:16/10;border-radius:10px;margin-bottom:1.1rem}
+.appeal-card h3{font-size:1.3rem;margin-bottom:.35rem}
+.appeal-card .progress{margin:.75rem 0 1rem}
+.appeal-card .appeal-actions{margin-top:auto}
+
+/* an appeal's own page */
+.appeal-head{padding-top:2.25rem}
+@media (min-width:768px){.appeal-head{padding-top:4rem}}
+.appeal-head-grid{display:grid;gap:2rem}
+.appeal-head-grid > figure{order:2}
+@media (min-width:900px){.appeal-head-grid{grid-template-columns:6fr 5fr;gap:4rem;align-items:center}.appeal-head-grid > figure{order:0}}
+.appeal-head figure.slot{aspect-ratio:4/3;border-radius:var(--radius)}
+.appeal-head h1{font-size:clamp(2rem,5.6vw,3.2rem)}
+.appeal-body{background:var(--wash)}
+.appeal-body-grid{display:grid;gap:2.5rem}
+@media (min-width:900px){.appeal-body-grid{grid-template-columns:7fr 5fr;gap:4rem;align-items:start}}
+.howto{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.5rem}
+@media (min-width:768px){.howto{padding:2rem}}
+.howto h2{font-size:1.35rem}
+.howto h3{font-size:.95rem;margin:1.1rem 0 .2rem;color:var(--muted);font-weight:600}
+.appeals-more .appeal-grid{margin-top:2rem}

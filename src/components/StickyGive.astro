@@ -1,0 +1,15 @@
+---
+import { SITE } from '../config/site';
+import { UI } from '../i18n/ui';
+import { rich, t, type Lang, type L } from '../lib/text';
+
+interface Props { lang: Lang; text: L; amount?: number; fund?: string }
+const { lang, text, amount, fund } = Astro.props;
+const ui = UI[lang];
+---
+<!-- Phones only. Appears once the top of the page has scrolled away, and hides again at the donate section. -->
+<div class="sticky-give on-dark" id="sticky-give">
+  <p set:html={rich(t(text, lang), SITE.draft)} />
+  <a class="btn btn-primary" href="#give" data-give-fund={fund} data-give-amount={fund ? amount : undefined} data-amount-link={!fund && amount ? amount : undefined}>{ui.donate}</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

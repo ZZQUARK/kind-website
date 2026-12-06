@@ -1,0 +1,19 @@
+---
+import Photo from './Photo.astro';
+import { SITE } from '../config/site';
+import { rich, t, tl, type Lang } from '../lib/text';
+import type { Home } from '../content/types';
+
+interface Props { lang: Lang; story: Home['story'] }
+const { lang, story } = Astro.props;
+---
+<section class="band story" id="story" aria-labelledby="story-title">
+  <div class="wrap story-grid">
+    <Photo photo={story.photo} lang={lang} />
+    <div class="measure">
+      <h2 id="story-title" set:html={rich(t(story.heading, lang), SITE.draft)} />
+      {tl(story.paragraphs, lang).map((p) => <p set:html={rich(p, SITE.draft)} />)}
+      {t(story.quote, lang) && <p class="quote" set:html={rich(t(story.quote, lang), SITE.draft)} />}
+    </div>
+  </div>
+</section>

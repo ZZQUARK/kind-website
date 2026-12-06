@@ -1,0 +1,4 @@
+{
+  "_note": "Amount buttons in the donate box. Appeal amounts are added to these automatically.",
+  "chips": [500, 1000, 1500, 2500, 5000, 24000]
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "foster-parents",
+    "kind": "monthly",
+    "status": "live",
+    "order": 1,
+    "urgent": false,
+    "title": { "en": "Become a foster parent", "th": "มาเป็นพ่อแม่อุปถัมภ์" },
+    "shortName": { "en": "Foster parent, ฿390 a month", "th": "พ่อแม่อุปถัมภ์ เดือนละ 390 บาท" },
+    "summary": {
+      "en": "฿390 a month pays for food and flea medicine, every month. We need 200 foster parents. Today there are fewer than 10.",
+      "th": "เดือนละ 390 บาท เป็นค่าอาหารและยากันเห็บหมัดให้น้องๆ ทุกเดือน เราต้องการพ่อแม่อุปถัมภ์ 200 คน ตอนนี้มีไม่ถึง 10 คน"
+    },
+    "story": {
+      "en": [
+        "Foster parents are the people who keep KIND fed. Each one gives ฿390 a month, and together it pays for food and flea medicine for every animal here.",
+        "We used to have many. Today fewer than 10 are left, so almost every month we have to ask for food donations. 200 foster parents would cover it for good.",
+        "You can join from Thailand or from abroad."
+      ],
+      "th": [
+        "พ่อแม่อุปถัมภ์คือคนที่ทำให้น้องๆ ที่บ้านฮักใจดีมีข้าวกินทุกวัน แต่ละคนช่วยเดือนละ 390 บาท รวมกันเป็นค่าอาหารและยากันเห็บหมัดของน้องๆ ทุกตัว",
+        "เมื่อก่อนเรามีพ่อแม่อุปถัมภ์หลายคน แต่ตอนนี้เหลือไม่ถึง 10 คน เราจึงต้องขอรับบริจาคอาหารแทบทุกเดือน ถ้ามีพ่อแม่อุปถัมภ์ครบ 200 คน น้องๆ จะได้กินอิ่มต่อเนื่องทุกเดือน",
+        "ไม่ว่าจะอยู่ในไทยหรือต่างประเทศ ก็มาเป็นครอบครัวเดียวกับเราได้"
+      ]
+    },
+    "photo": {
+      "alt": { "en": "Dogs at feeding time", "th": "น้องหมาตอนกินข้าว" },
+      "note": { "en": "Feeding time: dogs or cats eating together", "th": "เวลากินข้าว: น้องหมาหรือแมวกินข้าวด้วยกัน" }
+    },
+    "amount": 390,
+    "progress": { "current": 9, "target": 200, "unit": { "en": "foster parents", "th": "คน" }, "money": false, "toConfirm": true },
+    "monthly": {
+      "how": {
+        "en": "Transfer ฿390 by the 5th of each month, then send the slip with your name on LINE @kindanimal. Most Thai bank apps can repeat the transfer for you.",
+        "th": "โอน 390 บาท ภายในวันที่ 5 ของทุกเดือน แล้วส่งสลิปพร้อมชื่อทาง LINE @kindanimal แอปธนาคารส่วนใหญ่ตั้งโอนอัตโนมัติทุกเดือนได้"
+      }
+    }
+  },
+  {
+    "id": "snake-net",
+    "kind": "items",
+    "status": "live",
+    "order": 2,
+    "urgent": true,
+    "title": { "en": "Snake nets for the kennels", "th": "ตาข่ายกันงูรอบคอกน้องหมา" },
+    "shortName": { "en": "Snake nets", "th": "ตาข่ายกันงู" },
+    "summary": {
+      "en": "A cobra nearly blinded one of our dogs. 600–700 m of net will keep snakes out of every kennel.",
+      "th": "งูเห่าพ่นพิษใส่ตาน้องหมาจนเกือบบอด ตาข่ายอีก 600–700 เมตร จะกันงูออกจากคอกน้องๆ ได้ทุกคอก"
+    },
+    "story": {
+      "en": [
+        "One of our dogs was sprayed in the eyes by a cobra and nearly went blind. We got treatment in time, but we don't want to wait for it to happen again.",
+        "The empty land behind the sanctuary lets snakes crawl straight in, so we're fencing the kennels with snake netting. We've run out of net, and 600–700 metres are still to go.",
+        "You can send netting, or give money and we'll buy it."
+      ],
+      "th": [
+        "น้องหมาตัวหนึ่งของเราโดนงูเห่าพ่นพิษเข้าตาจนเกือบบอด โชคดีที่รักษาทัน แต่เราไม่อยากรอให้เกิดเรื่องซ้ำ",
+        "ที่รกร้างหลังบ้านทำให้งูเลื้อยเข้ามาง่าย เราจึงรีบล้อมคอกน้องๆ ด้วยตาข่ายกันงู ตอนนี้ตาข่ายหมดแล้ว ยังต้องใช้อีก 600–700 เมตร",
+        "ช่วยได้ทั้งส่งตาข่ายกันงูมาให้ หรือบริจาคเงินให้เราซื้อ"
+      ]
+    },
+    "photo": {
+      "alt": { "en": "The field behind the kennels", "th": "พื้นที่หลังคอกน้องหมา" },
+      "note": { "en": "Marion by the kennels, or the net going up", "th": "มารีออนที่คอกน้องหมา หรือภาพตอนขึงตาข่าย" }
+    },
+    "amount": 500,
+    "unitPrice": { "en": "[[฿500 buys about __ m of net.]]", "th": "[[500 บาท = ตาข่ายประมาณ __ เมตร]]" },
+    "progress": { "current": 0, "target": 700, "unit": { "en": "m of net", "th": "เมตร" }, "money": false, "toConfirm": true },
+    "items": {
+      "what": { "en": "Snake netting with small holes. The finer the mesh, the better it keeps snakes out.", "th": "ตาข่ายกันงูแบบตาถี่ ยิ่งตาถี่ยิ่งกันงูได้ดี" },
+      "sendTo": {
+        "en": "KIND Animal Sanctuary, 316 Moo 6, Mae Na, Chiang Dao, Chiang Mai 50170. Phone 093 647 6588.",
+        "th": "บ้านฮักใจดี 316 หมู่ 6 ต.แม่นะ อ.เชียงดาว จ.เชียงใหม่ 50170 โทร 093 647 6588"
+      }
+    }
+  },
+  {
+    "id": "wheelchairs",
+    "kind": "goal",
+    "status": "live",
+    "order": 3,
+    "urgent": false,
+    "title": { "en": "Seven dogs need wheelchairs that fit", "th": "หมา 7 ตัว รอ<<รถเข็นที่พอดีตัว>>" },
+    "shortName": { "en": "Wheelchairs for seven dogs", "th": "<<รถเข็น>>ให้หมา 7 ตัว" },
+    "summary": {
+      "en": "Seven of our dogs can't use their back legs. Their homemade wheelchairs wobble and don't fit.",
+      "th": "หมา 7 ตัวของเราใช้ขาหลังไม่ได้ <<รถเข็น>>ที่ทำกันเองโยกเยกและไม่พอดีตัว"
+    },
+    "story": {
+      "en": [
+        "Seven of our dogs can't use their back legs. Today they get around in homemade wheelchairs that wobble and don't fit their bodies.",
+        "A chair made to fit lets a dog run, play and stay strong for years."
+      ],
+      "th": [
+        "หมา 7 ตัวของเราใช้ขาหลังไม่ได้ ตอนนี้น้องๆ ใช้<<รถเข็น>>ที่ทำกันเอง ซึ่งโยกเยกและไม่พอดีตัว",
+        "<<รถเข็น>>ที่วัดตัวพอดีจะช่วยให้น้องวิ่ง เล่น และแข็งแรงไปอีกหลายปี"
+      ]
+    },
+    "photo": {
+      "alt": { "en": "One of the seven dogs in its homemade wheelchair", "th": "หมา 1 ใน 7 ตัว กับรถเข็นที่ทำกันเอง" },
+      "note": { "en": "One of the seven dogs in its current homemade wheelchair", "th": "หมา 1 ใน 7 ตัว กับรถเข็นทำเองที่ใช้อยู่ตอนนี้" }
+    },
+    "amount": 24000,
+    "unitPrice": {
+      "en": "[[฿24,000 buys one fitted wheelchair, shipped to Chiang Dao.]]",
+      "th": "[[24,000 บาท = <<รถเข็น>>ที่พอดีตัว 1 คัน รวมค่าส่งถึงเชียงดาว]]"
+    },
+    "progress": { "current": 0, "target": 170000, "unit": { "en": "baht", "th": "บาท" }, "money": true, "toConfirm": true },
+    "match": {
+      "on": true,
+      "cap": 85000,
+      "text": {
+        "en": "[[A supporter will match every baht you give, up to ฿85,000.]]",
+        "th": "[[ผู้ใจดีท่านหนึ่งจะสมทบให้อีกเท่าตัวทุกบาทที่คุณบริจาค สูงสุด 85,000 บาท]]"
+      }
+    }
+  },
+  {
+    "id": "hay",
+    "kind": "goal",
+    "status": "hidden",
+    "order": 4,
+    "urgent": false,
+    "title": { "en": "Hay for the dry season", "th": "ฟางสำหรับหน้าแล้ง" },
+    "shortName": { "en": "Hay for the dry season", "th": "ฟางสำหรับหน้าแล้ง" },
+    "summary": {
+      "en": "In the dry season the grass dies back, but our cows, water buffalo and horses still eat about 10 kg a day each.",
+      "th": "หน้าแล้งหญ้าแห้งตาย แต่วัว ควาย และม้าของเรายังต้องกินวันละราว 10 กิโลต่อตัว"
+    },
+    "story": {
+      "en": ["In the dry season the grass dies back, but our cows, water buffalo and horses still eat about 10 kg a day each. We have to buy straw and hay, and the price climbs every dry season."],
+      "th": ["หน้าแล้งหญ้าแห้งตาย แต่วัว ควาย และม้าของเรายังต้องกินวันละราว 10 กิโลต่อตัว เราต้องซื้อฟางและหญ้าแห้ง และราคาฟางขึ้นทุกหน้าแล้ง"]
+    },
+    "photo": {
+      "alt": { "en": "A water buffalo eating straw", "th": "ควายกำลังกินฟาง" },
+      "note": { "en": "A water buffalo or cow eating straw", "th": "ควายหรือวัวกำลังกินฟาง" }
+    },
+    "amount": 1000,
+    "unitPrice": { "en": "[[฿1,000 buys a month of straw for one buffalo.]]", "th": "[[1,000 บาท = ฟางสำหรับควาย 1 ตัว ได้ 1 เดือน]]" },
+    "progress": { "current": 0, "target": 80000, "unit": { "en": "baht", "th": "บาท" }, "money": true, "toConfirm": true }
+  },
+  {
+    "id": "vet",
+    "kind": "goal",
+    "status": "hidden",
+    "order": 5,
+    "urgent": false,
+    "title": { "en": "Emergency vet fund", "th": "กองทุนรักษาฉุกเฉิน" },
+    "shortName": { "en": "Emergency vet fund", "th": "กองทุนรักษาฉุกเฉิน" },
+    "summary": {
+      "en": "Rescues arrive hit by cars, starving or badly sick. Surgery can't wait for a fundraiser.",
+      "th": "สัตว์ที่ช่วยมาบางตัวถูกรถชน บางตัวอดอยากหรือป่วยหนัก การผ่าตัดรอการระดมทุนไม่ได้"
+    },
+    "story": {
+      "en": ["Rescues arrive hit by cars, starving or badly sick. Surgery can't wait for a fundraiser, so this fund keeps money ready for the next emergency."],
+      "th": ["สัตว์ที่ช่วยมาบางตัวถูกรถชน บางตัวอดอยากหรือป่วยหนัก การผ่าตัดรอการระดมทุนไม่ได้ กองทุนนี้ช่วยให้เรามีเงินพร้อมสำหรับเคสฉุกเฉินครั้งต่อไป"]
+    },
+    "photo": {
+      "alt": { "en": "An animal being treated by the vet", "th": "สัตว์กำลังได้รับการรักษาจากหมอ" },
+      "note": { "en": "An animal being treated by the vet", "th": "สัตว์กำลังได้รับการรักษาจากหมอ" }
+    },
+    "amount": 5000,
+    "unitPrice": { "en": "[[฿5,000 covers one emergency surgery.]]", "th": "[[5,000 บาท = ค่าผ่าตัดฉุกเฉิน 1 ครั้ง]]" },
+    "progress": { "current": 0, "target": 50000, "unit": { "en": "baht", "th": "บาท" }, "money": true, "toConfirm": true }
+  }
+]

@@ -1,0 +1,30 @@
+---
+import { SITE } from '../config/site';
+import { UI, fill } from '../i18n/ui';
+import { t, fmt, esc, type Lang } from '../lib/text';
+import type { Appeal } from '../content/types';
+
+interface Props { lang: Lang; appeal: Appeal; labelledBy: string }
+const { lang, appeal, labelledBy } = Astro.props;
+const ui = UI[lang];
+const p = appeal.progress;
+const pct = p ? Math.min(100, Math.round((p.current / (p.target || 1)) * 100)) : 0;
+const unit = p ? esc(t(p.unit, lang)) : '';
+const n = p ? `<span class="raised">${p.money ? '฿' : ''}${fmt(p.current)}</span>` : '';
+const soFar = p ? fill(p.money ? ui.progressMoney : ui.progressCount, { n, unit }) : '';
+const goal = p ? fill(p.money ? ui.goalMoney : ui.goalCount, { g: fmt(p.target), unit }) : '';
+// Numbers still to confirm are highlighted in draft mode.
+const mark = (s: string) => (p?.toConfirm && SITE.draft ? `<mark class="tbc">${s}</mark>` : s);
+---
+{p && (
+  <div class="progress">
+    <div class="bar" role="progressbar" aria-labelledby={labelledBy} aria-valuemin="0" aria-valuemax={p.target} aria-valuenow={p.current}>
+      <span style={`width:${pct}%`}></span>
+    </div>
+    <div class="figures">
+      <span set:html={mark(soFar)} />
+      <span set:html={mark(goal)} />
+    </div>
+    {p.current === 0 && <p class="first-givers">{ui.beFirst}</p>}
+  </div>
+)}

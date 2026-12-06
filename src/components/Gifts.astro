@@ -1,0 +1,30 @@
+---
+import { SITE, PAYMENTS } from '../config/site';
+import { rich, t, fmt, usd, type Lang } from '../lib/text';
+import type { Home } from '../content/types';
+
+interface Props { lang: Lang; gifts: Home['gifts']; liveIds: string[] }
+const { lang, gifts, liveIds } = Astro.props;
+// A tag points at an appeal only while that appeal is live.
+const fundFor = (id?: string) => (id && liveIds.includes(id) ? id : undefined);
+// Thai tags read like a market price: the number, then a small บาท. English uses ฿ in front.
+const amountHtml = (a: number) => (lang === 'th' ? `${fmt(a)}<small> บาท</small>` : `฿${fmt(a)}`);
+---
+<section class="band gifts" id="gifts" aria-labelledby="gifts-title">
+  <div class="wrap">
+    <h2 id="gifts-title">{t(gifts.heading, lang)}</h2>
+    <p class="lede">{t(gifts.intro, lang)}</p>
+    <ul class="tags" id="tags">
+      {gifts.tags.map((g) => (
+        <li>
+          <button type="button" class="tag" data-amount={g.amount} data-fund={fundFor(g.appeal)}>
+            <span class="amt" set:html={amountHtml(g.amount)} />
+            <span class="what" set:html={rich(t(g.what, lang), SITE.draft)} />
+            {lang === 'en' && <span class="usd">about ${usd(g.amount, PAYMENTS.thbPerUsd)}</span>}
+          </button>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="text-link" data-amount="0">{t(gifts.any, lang)}</button>
+  </div>
+</section>

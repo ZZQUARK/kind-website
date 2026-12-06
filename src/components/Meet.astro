@@ -1,0 +1,29 @@
+---
+import Photo from './Photo.astro';
+import { SITE } from '../config/site';
+import { UI } from '../i18n/ui';
+import { rich, t, type Lang } from '../lib/text';
+import type { Home, Settings } from '../content/types';
+
+interface Props { lang: Lang; meet: Home['meet']; settings: Settings }
+const { lang, meet, settings } = Astro.props;
+const ui = UI[lang];
+---
+<section class="band meet" id="meet" aria-labelledby="meet-title">
+  <div class="wrap">
+    <h2 id="meet-title">{t(meet.heading, lang)}</h2>
+    <p class="lede measure" set:html={rich(t(meet.intro, lang), SITE.draft)} />
+    <ul class="rail">
+      {meet.groups.map((g) => (
+        <li>
+          <Photo photo={g.photo} lang={lang} />
+          <h3>{t(g.name, lang)}</h3>
+          <p set:html={rich(t(g.origin, lang), SITE.draft)} />
+        </li>
+      ))}
+    </ul>
+    <p class="meet-more">
+      <a class="btn btn-quiet" href={settings.instagram[lang]} target="_blank" rel="noopener">{ui.seeInstagram}</a>
+    </p>
+  </div>
+</section>

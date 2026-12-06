@@ -1,0 +1,168 @@
+---
+import { SITE, PAYMENTS } from '../config/site';
+import amountsJson from '../config/amounts.json';
+import { UI, fill } from '../i18n/ui';
+import { rich, ui as uiHtml, t, plain, fmt, type Lang } from '../lib/text';
+import { link } from '../lib/links';
+import type { Home, Appeal } from '../content/types';
+
+interface Props {
+  lang: Lang;
+  give: Home['give'];
+  appeals: Appeal[]; // live appeals
+  preset?: Appeal; // on an appeal's own page: the box starts on that appeal
+}
+const { lang, give, appeals, preset } = Astro.props;
+const ui = UI[lang];
+const draft = SITE.draft;
+
+// Thai visitors see Thai ways to pay first; everyone else sees PayPal and Wise first.
+const methods = lang === 'th' ? ['promptpay', 'bank', 'paypal', 'wise'] : ['paypal', 'wise', 'promptpay', 'bank'];
+type Method = 'promptpay' | 'bank' | 'paypal' | 'wise';
+const first = methods[0] as Method;
+
+// Amount buttons: the standard ones plus every live appeal's amount (฿390 for foster parents).
+const chips = [...new Set([...amountsJson.chips, ...appeals.map((a) => a.amount)])].filter((a) => a > 0).sort((a, b) => a - b);
+const startAmount = preset?.amount ?? 500;
+const chipLabel = (a: number) => (lang === 'th' ? `${fmt(a)} บาท` : `฿${fmt(a)}`);
+// On phones the buttons sit 3 to a row; "Other amount" fills whatever is left of the last row.
+const otherSpan = 3 - (chips.length % 3);
+const qrFor = (a: number) => (PAYMENTS.qrAmounts.includes(a) ? a : 0);
+
+// Payment numbers are highlighted in draft mode until Kind confirms them.
+const confirmMark = (s: string) => (draft && !PAYMENTS.confirmed ? `<mark class="tbc">${s}</mark>` : s);
+
+// Everything the page script needs, in one place.
+const data = {
+  lang,
+  js: ui.js,
+  pay: {
+    promptpay: PAYMENTS.promptpay,
+    bankAccount: PAYMENTS.bankAccount,
+    paypalEmail: PAYMENTS.paypalEmail,
+    wiseTag: PAYMENTS.wiseTag,
+    thbPerUsd: PAYMENTS.thbPerUsd,
+    qrAmounts: PAYMENTS.qrAmounts,
+  },
+  defaultMethod: first,
+  preset: { fund: preset?.id ?? null, amount: startAmount },
+  appeals: appeals.map((a) => ({
+    id: a.id,
+    en: plain(a.shortName.en),
+    here: plain(t(a.shortName, lang)),
+    monthly: a.monthly ? plain(t(a.monthly.how, lang)) : null,
+  })),
+};
+---
+<section class="band give on-dark" id="give" aria-labelledby="give-title">
+  <div class="wrap">
+    <h2 id="give-title">{t(give.heading, lang)}</h2>
+    <p class="lede measure">{t(give.intro, lang)}</p>
+
+    <div class="give-box">
+      <p class="fund-line" id="fund-line" hidden></p>
+
+      <p class="step-label" id="amount-label">{ui.amount}</p>
+      <div class="chips" role="radiogroup" aria-labelledby="amount-label">
+        {chips.map((a) => (
+          <button type="button" class="chip" role="radio" data-amount={a} aria-checked={a === startAmount ? 'true' : 'false'}>{chipLabel(a)}</button>
+        ))}
+        <button type="button" class="chip" role="radio" data-amount="0" aria-checked="false" style={`--other-span:${otherSpan}`}>{ui.otherAmount}</button>
+      </div>
+
+      <p class="step-label" id="method-label">{ui.howToPay}</p>
+      <div class="tabs" role="tablist" aria-labelledby="method-label">
+        {methods.map((m) => (
+          <button type="button" class="tab" role="tab" id={`tab-${m}`} data-method={m} aria-controls={`panel-${m}`}
+            aria-selected={m === first ? 'true' : 'false'} tabindex={m === first ? 0 : -1}>{ui.tabs[m as Method]}</button>
+        ))}
+      </div>
+
+      <!-- PromptPay -->
+      <div class="panel" role="tabpanel" id="panel-promptpay" aria-labelledby="tab-promptpay" hidden={first !== 'promptpay'}>
+        <div class="pp">
+          <div class="qr-card">
+            <img id="qr-img" src={`/qr/${qrFor(startAmount)}.png`} width="320" height="320" alt={fill(ui.js.qrAltAmt, { a: fmt(startAmount) })} />
+            <div class="qr-amount" id="qr-amount">{chipLabel(startAmount)}</div>
+            <div class="qr-hint" id="qr-hint">{ui.js.qrHintSet}</div>
+          </div>
+          <div>
+            <p set:html={uiHtml(ui.ppPayee, draft)} />
+            <div class="actions">
+              <a class="btn btn-primary btn-small not-inapp not-desk" id="qr-save" href={`/qr/${qrFor(startAmount)}.png`} download={`kind-promptpay-${startAmount}.png`}>{ui.saveQr}</a>
+              <button type="button" class="btn btn-quiet btn-small" data-copy="promptpay">{ui.copyPp}</button>
+            </div>
+            <dl class="details">
+              <dt>{ui.ppLabel}</dt>
+              <dd set:html={confirmMark(PAYMENTS.promptpayDisplay)} />
+            </dl>
+            <ol class="steps">
+              <li>
+                <span class="not-inapp not-desk">{ui.ppStep1Save}</span>
+                <span class="only-inapp">{ui.ppStep1Inapp}</span>
+                <span class="only-desk">{ui.ppStep1Desk}</span>
+              </li>
+              <li>
+                <span class="not-desk">{ui.ppStep2Phone}</span>
+                <span class="only-desk">{ui.ppStep2Desk}</span>
+              </li>
+              <li>{ui.ppStep3}</li>
+            </ol>
+            <p class="note-small">{ui.ppNumberRoute}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thai bank transfer -->
+      <div class="panel" role="tabpanel" id="panel-bank" aria-labelledby="tab-bank" hidden={first !== 'bank'}>
+        <dl class="details">
+          <dt>{ui.bankLabel}</dt>
+          <dd>{t(PAYMENTS.bank, lang)}</dd>
+          <dt>{ui.accountNo}</dt>
+          <dd set:html={confirmMark(PAYMENTS.bankAccountDisplay)} />
+          <dt>{ui.accountName}</dt>
+          <dd set:html={uiHtml(t(PAYMENTS.accountName, lang), draft)} />
+        </dl>
+        <div class="actions">
+          <button type="button" class="btn btn-quiet btn-small" data-copy="bank">{ui.copyAccount}</button>
+        </div>
+        <p class="note-small" id="bank-note"></p>
+      </div>
+
+      <!-- PayPal -->
+      <div class="panel" role="tabpanel" id="panel-paypal" aria-labelledby="tab-paypal" hidden={first !== 'paypal'}>
+        <a class="btn btn-primary" id="paypal-btn" href="https://www.paypal.com/" target="_blank" rel="noopener">{ui.js.paypalBtnAny}</a>
+        <p class="note-small" id="paypal-note" style="margin-top:1rem"></p>
+        <p class="note-small">{ui.paypalFounder}</p>
+      </div>
+
+      <!-- Wise -->
+      <div class="panel" role="tabpanel" id="panel-wise" aria-labelledby="tab-wise" hidden={first !== 'wise'}>
+        <p set:html={uiHtml(fill(ui.wiseText, { tag: PAYMENTS.wiseTag }), draft)} />
+        <div class="actions">
+          <a class="btn btn-primary btn-small" href={PAYMENTS.wiseUrl} target="_blank" rel="noopener">{ui.openWise}</a>
+          <button type="button" class="btn btn-quiet btn-small" data-copy="wise">{fill(ui.copyWise, { tag: PAYMENTS.wiseTag })}</button>
+        </div>
+        <p class="note-small" id="wise-note"></p>
+        <p class="note-small">{ui.wiseFree}</p>
+      </div>
+    </div>
+
+    <div class="after">
+      {give.notes.map((n) => {
+        const l = n.link ? link(n.link.url, lang) : null;
+        return (
+          <div>
+            <h3>{t(n.title, lang)}</h3>
+            <p set:html={rich(t(n.text, lang), draft)} />
+            {n.link && l && (
+              <a class="btn btn-small" href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{t(n.link.label, lang)}</a>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="kind-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />

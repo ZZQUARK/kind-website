@@ -1,0 +1,34 @@
+---
+// The bare address (kindanimalsanctuary.com) sends each visitor to their language:
+// a choice they made before, then ?lang=th or ?lang=en, then their phone's language.
+// Instagram bios link straight to /th/ and /en/ and skip this page.
+import { SITE } from '../config/site';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KIND Animal Sanctuary | บ้านฮักใจดี</title>
+  {SITE.draft && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="alternate" hreflang="en" href={`${SITE.url}/en/`} />
+  <link rel="alternate" hreflang="th" href={`${SITE.url}/th/`} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    (function () {
+      var p = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('kind-lang'); } catch (e) {}
+      var langs = navigator.languages || [navigator.language || 'en'];
+      var l = (p === 'th' || p === 'en') ? p
+        : (saved === 'th' || saved === 'en') ? saved
+        : (langs.some(function (x) { return /^th\b/i.test(x); }) ? 'th' : 'en');
+      location.replace('/' + l + '/' + location.hash);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+  <style>body{font-family:system-ui,sans-serif;padding:2rem;color:#1E2A5A}</style>
+</head>
+<body>
+  <p><a href="/th/">ภาษาไทย</a> | <a href="/en/">English</a></p>
+</body>
+</html>

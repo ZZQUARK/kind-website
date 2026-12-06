@@ -1,0 +1,34 @@
+{
+  "notice": {
+    "show": false,
+    "text": { "en": "", "th": "" }
+  },
+  "contact": {
+    "line": "https://lin.ee/c1mK3EF",
+    "lineHandle": "@kindanimal",
+    "phone": "+66936476588",
+    "phoneDisplay": "093 647 6588",
+    "email": "kindanimalsanctuary@gmail.com",
+    "address": {
+      "en": "316 Moo 6, Mae Na, Chiang Dao,\nChiang Mai 50170, Thailand",
+      "th": "316 หมู่ 6 ต.แม่นะ อ.เชียงดาว\nจ.เชียงใหม่ 50170"
+    },
+    "maps": "https://www.google.com/maps/search/?api=1&query=KIND+Animal+Sanctuary+Chiang+Dao"
+  },
+  "instagram": {
+    "en": "https://www.instagram.com/kindanimalsanctuary/",
+    "th": "https://www.instagram.com/kindanimalsanctuary.thai/"
+  },
+  "tiktok": "https://www.tiktok.com/@kind_animal_sanctuary",
+  "social": [
+    { "label": { "en": "Instagram (English)", "th": "Instagram (English)" }, "url": "https://www.instagram.com/kindanimalsanctuary/" },
+    { "label": { "en": "Instagram (Thai)", "th": "Instagram (ไทย)" }, "url": "https://www.instagram.com/kindanimalsanctuary.thai/" },
+    { "label": { "en": "TikTok", "th": "TikTok" }, "url": "https://www.tiktok.com/@kind_animal_sanctuary" },
+    { "label": { "en": "Facebook", "th": "Facebook" }, "url": "https://www.facebook.com/kindanimalsanctuary" },
+    { "label": { "en": "YouTube", "th": "YouTube" }, "url": "https://www.youtube.com/@KINDAnimalSanctuary" }
+  ],
+  "foundation": {
+    "en": "[[Foundation registration number, if KIND has one]]",
+    "th": "[[เลขทะเบียนมูลนิธิ ถ้ามี]]"
+  }
+}

@@ -1,0 +1,27 @@
+---
+import type { Photo } from '../content/types';
+import { t, plain, type Lang } from '../lib/text';
+
+interface Props {
+  photo: Photo;
+  lang: Lang;
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+}
+const { photo, lang, class: cls, eager = false } = Astro.props;
+const note = plain(t(photo.note, lang));
+const alt = plain(t(photo.alt, lang));
+---
+<figure class:list={['slot', cls, { empty: !photo.src }]} data-ph={note}>
+  {photo.src && (
+    <img
+      src={photo.src}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      onload="kindImgOk(this)"
+      onerror="kindImgFail(this)"
+    />
+  )}
+</figure>

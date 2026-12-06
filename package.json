@@ -1,0 +1,24 @@
+{
+  "name": "kind-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "qr": "node scripts/make-qr.mjs",
+    "dev": "node scripts/make-qr.mjs && astro dev",
+    "build": "node scripts/make-qr.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-thai-looped": "^5.3.0",
+    "@fontsource/sriracha": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "promptpay-qr": "^0.5.0",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

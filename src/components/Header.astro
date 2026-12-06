@@ -1,0 +1,29 @@
+---
+import { UI } from '../i18n/ui';
+import { SITE } from '../config/site';
+import { rich, t, type Lang } from '../lib/text';
+import type { Settings } from '../content/types';
+
+interface Props { lang: Lang; settings: Settings; path?: string }
+const { lang, settings, path = '' } = Astro.props;
+const ui = UI[lang];
+---
+<div class="draft-bar" role="note"><div class="wrap">{ui.draftBar}</div></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={`/${lang}/`} aria-label="KIND Animal Sanctuary">
+      <b>KIND</b>
+      <small>{ui.brandSub}</small>
+    </a>
+    <nav class="lang" aria-label={ui.langLabel}>
+      <a href={`/th/${path}`} hreflang="th" lang="th" data-set-lang="th" aria-current={lang === 'th' ? 'true' : undefined}>ไทย</a>
+      <a href={`/en/${path}`} hreflang="en" lang="en" data-set-lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+    </nav>
+    <a class="btn btn-primary header-donate" href="#give">{ui.donate}</a>
+  </div>
+</header>
+
+{settings.notice.show && t(settings.notice.text, lang) && (
+  <div class="notice" role="status"><div class="wrap" set:html={rich(t(settings.notice.text, lang), SITE.draft)} /></div>
+)}
